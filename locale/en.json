@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Bottom info bar (model only)",
+    "description": "Shows only the current session provider and model under the composer."
+  }
+}

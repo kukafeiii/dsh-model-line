@@ -1,0 +1,67 @@
+{
+  "name": "dsh-model-line",
+  "version": "1.0.1",
+  "description": "DSH 插件：在输入框下方单独一行显示当前会话的服务商与模型，模型支持图像输入时显示「视觉」胶囊。",
+  "keywords": [
+    "deepseek",
+    "deepseek-harness",
+    "dsh",
+    "dsh-model-line",
+    "model",
+    "plugin"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kukafeiii/dsh-model-line.git"
+  },
+  "homepage": "https://github.com/kukafeiii/dsh-model-line",
+  "bugs": {
+    "url": "https://github.com/kukafeiii/dsh-model-line/issues"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "prepublishOnly": "npm run build",
+    "test": "node scripts/build.mjs && node tests/run-all.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-settings-general",
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  },
+  "peerDependencies": {
+    "react": "^18.0.0"
+  },
+  "devDependencies": {
+    "react": "^18.3.1",
+    "react-test-renderer": "^18.3.1"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}

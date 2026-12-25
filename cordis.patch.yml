@@ -1,0 +1,6 @@
+# dsh-model-line bundle patch: mounts the plugin into a profile layer stack.
+# The row id is the key users override in their profile cordis.patch.yml; the row name
+# is the module this package exports, so it must stay the package name.
+- insert:
+    - id: model-line
+      name: 'dsh-model-line'
